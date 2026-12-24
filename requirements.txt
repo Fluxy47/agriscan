@@ -1,1 +1,17 @@
-# TODO: pip freeze > requirements.txt after confirming your env
+# Evaluation script and tests
+numpy
+pillow
+pytest
+scikit-learn
+scipy
+tensorflow>=2.16
+
+# Notebook
+huggingface_hub
+kagglehub
+matplotlib
+onnxruntime
+opencv-python-headless
+pandas
+rembg
+seaborn
