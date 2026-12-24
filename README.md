@@ -12,7 +12,7 @@ AgriScan is a computer vision system that identifies 10 crop disease classes acr
 - **29.44% / 35.01%** accuracy on two independent field-collected datasets (PlantWild, PlantDoc) using that same model — the number that matters, and the one most portfolio projects don't check for.
 - **65.65% field validation accuracy** after retraining on a lab and field mix (v3), with lab validation accuracy still at 97.2%. This is a validation score that was also used to pick the checkpoint, so expect the test score to be a little lower.
 
-> **v3's field test accuracy is not confirmed.** An earlier version of this README claimed 68.5%, and about 70% with test-time augmentation. The saved notebook does not support those numbers: its v3 test cell shows 31.95%, almost certainly because the v1 checkpoint was loaded by mistake. [`Evaluate_field_model.ipynb`](Evaluate_field_model.ipynb) scores both checkpoints on the same images. This section will be updated with its result.
+> **v3 has no confirmed field test accuracy.** An earlier version of this README claimed 68.5%, and about 70% with test-time augmentation. The saved notebook does not support those numbers: its v3 test cell shows 31.95%, almost certainly because the v1 checkpoint was loaded by mistake. [`Evaluate_field_model.ipynb`](Evaluate_field_model.ipynb) can measure it by scoring both checkpoints on the same images.
 
 ## How it works
 
@@ -67,9 +67,9 @@ Macro F1: 0.975 | Weighted F1: 0.982 | Accuracy: 98.17%
 | v1 (lab-only training)   | PlantWild (n=2,439)        | 29.44%   | In saved output                  |
 | v1 (lab-only training)   | PlantDoc (n=877)           | 35.01%   | In saved output                  |
 | v3 (field-aware retrain) | Field validation (n=492)   | 65.65%   | In saved training log            |
-| v3 (field-aware retrain) | Held-out field test (n=989) | —       | To be measured, see note above   |
+| v3 (field-aware retrain) | Held-out field test (n=989) | —       | Not measured, see note above   |
 
-Calibration is also pending: the temperature and confidence threshold in the notebook were fitted on predictions from the wrong checkpoint. The evaluation script refits the temperature on v3.
+The calibration is not valid either: the temperature and confidence threshold in the notebook were fitted on predictions from the wrong checkpoint. The evaluation script refits the temperature on v3.
 
 ## Tech stack
 
@@ -97,6 +97,8 @@ pytest
 
 ## Current status & next steps
 
-1. Run `Evaluate_field_model.ipynb` and publish v3's test accuracy, whatever it is.
+Possible next steps:
+
+1. Measure v3's field test accuracy with `Evaluate_field_model.ipynb`.
 2. Repeat the error analysis and the background-removal test on v3.
 3. Build a Gradio demo with the Grad-CAM overlay and a calibrated confidence threshold.
